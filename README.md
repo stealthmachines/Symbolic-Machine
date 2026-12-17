@@ -139,3 +139,6 @@ Where the initial single-register macro model (`Ω rq 1`) bootstrapped φ iterat
 | **Cycle 4:** Ring Shift-Add | `SCALE_PHI(a, b) → (a+b, a)` | Elevated to the core 348-byte bare-metal engine (`phi_ring.asm`, `.data` empty, `exit=161`). |
 | **Cycle 5:** Parity & Norm Clock | `NORM(a, b) = b² + ab − a²`, `CLOCK(n) = (−1)ⁿ` | Formalized as Cassini trinary norm (`-1, 0, +1`) and co-emergent tick synchronization in `COEMERGENT.hdgl` & `spec_verify.py` (`co-emmerge - tock`). |
 | **Cycle 6:** Harmonic & Ring Boundary | `ROT_I`, `NULL_GRID` | Bounded rigorously by **"The Honest Floor"** (split vs. inert primes `mod 5`) and the integer `FIRE` exit (`D² > φ`) in `fire.py` & `substrate.py`. |
+
+# For Add-Only Security Considerations...
+Consider https://github.com/stealthmachines/conscious , and consider it well!
