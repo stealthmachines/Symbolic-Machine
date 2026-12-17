@@ -90,23 +90,18 @@ it's 50% right, and `p mod 5` says which 50%.
 bash verify_ring.sh
 ```
 
-the five folders in stealthmachines/Symbolic-Machine represent distinct architectural stages and parallel tracks rather than simple linear patch versions:
+## Repository Structure
 
-Folder	Core Files	Primary Role & Stage
-symbolic-machine
-	README.md, phi_ring.asm, hdgl_ring.hdgl, ring.py, fire.py, substrate.py, build.sh, verify_ring.sh	Foundational \(\mathbb{Z}[\varphi]\) Ring Reference. Contains the full baseline substrate (ring.py, substrate.py), the FIRE threshold exit test (fire.py), and the 348-byte ADD-only bare-metal phi_ring.asm implementation.
-symbolic-machine1
-	hdgl.asm, hdgl.hdgl, build.sh, verify.sh	Minimalist HDGL Core Consolidation (v1). Strips away the Python reference scripts and narrows the implementation down to a unified hdgl.asm assembly engine and hdgl.hdgl specification.
-symbolic-machine2
-	hdgl.asm, hdgl.hdgl, build.sh, verify.sh	Minimalist HDGL Core Revision (v2). Keeps the exact same four-file footprint as symbolic-machine1 (hdgl.asm, hdgl.hdgl, build.sh, verify.sh), indicating an internal refinement of the assembly/HDGL logic without adding new modules.
-symbolic-machine3
-	hdgl.asm, hdgl.hdgl, hdgl_yin.hdgl, build.sh, verify.sh	Dual / Yin-Phase Expansion (v3). Builds on the 1 and 2 core by introducing hdgl_yin.hdgl, adding the inverse/dual (Yin) phase specification alongside the primary hdgl.hdgl layer.
-co-emmerge - tock
-	COEMERGENT.hdgl, ring.py, spec_verify.py	Co-Emergent Synchronization ("Tock") Branch. A separate Python-verified specification track (COEMERGENT.hdgl + spec_verify.py) built on top of ring.py to test or model co-emergent state transitions and clock ticks ("tock").
+| Folder | Core Files | Primary Role & Stage |
+| :--- | :--- | :--- |
+| **`symbolic-machine`** | `README.md`, `phi_ring.asm`, `hdgl_ring.hdgl`, `ring.py`, `fire.py`, `substrate.py`, `build.sh`, `verify_ring.sh` | **Foundational Z[φ] Ring Reference.** Contains the full baseline substrate (`ring.py`, `substrate.py`), the `FIRE` threshold exit test (`fire.py`), and the 348-byte ADD-only bare-metal `phi_ring.asm` implementation. |
+| **`symbolic-machine1`** | `hdgl.asm`, `hdgl.hdgl`, `build.sh`, `verify.sh` | **Minimalist HDGL Core Consolidation (v1).** Strips away the Python reference scripts and narrows the implementation down to a unified `hdgl.asm` assembly engine and `hdgl.hdgl` specification. |
+| **`symbolic-machine2`** | `hdgl.asm`, `hdgl.hdgl`, `build.sh`, `verify.sh` | **Minimalist HDGL Core Revision (v2).** Keeps the exact same four-file footprint as `symbolic-machine1`, providing an internal refinement of the assembly and HDGL logic without adding new modules. |
+| **`symbolic-machine3`** | `hdgl.asm`, `hdgl.hdgl`, `hdgl_yin.hdgl`, `build.sh`, `verify.sh` | **Dual / Yin-Phase Expansion (v3).** Builds on the `v1`/`v2` core by introducing `hdgl_yin.hdgl`, adding the inverse/dual (`Yin`) phase specification alongside the primary `hdgl.hdgl` layer. |
+| **`co-emmerge - tock`** | `COEMERGENT.hdgl`, `ring.py`, `spec_verify.py` | **Co-Emergent Synchronization ("Tock") Branch.** A separate Python-verified specification track (`COEMERGENT.hdgl` + `spec_verify.py`) built on top of `ring.py` to model co-emergent state transitions and clock ticks ("tock"). |
 
+### Key Structural Progression
 
-Key Structural Progression
-
-• From Reference Proof to Bare Metal (symbolic-machine → symbolic-machine1): symbolic-machine pairs the Python mathematical verification suite (ring.py, fire.py, substrate.py) with phi_ring.asm, whereas symbolic-machine1 removes the Python layer and transitions into a standalone hdgl.asm / hdgl.hdgl build.
-• Adding Polarity/Inversion (symbolic-machine2 → symbolic-machine3): After the internal update in symbolic-machine2, symbolic-machine3 introduces hdgl_yin.hdgl to represent the dual/inverse state mechanics alongside the main HDGL spec.
-• Parallel Specification Sandbox (co-emmerge - tock): Instead of using build.sh and assembly, this folder pairs ring.py with COEMERGENT.hdgl and spec_verify.py to verify higher-level co-emergent behavior.
+* **From Reference Proof to Bare Metal (`symbolic-machine` → `symbolic-machine1`):** `symbolic-machine` pairs the Python mathematical verification suite (`ring.py`, `fire.py`, `substrate.py`) with `phi_ring.asm`, whereas `symbolic-machine1` removes the Python layer and transitions into a standalone `hdgl.asm` / `hdgl.hdgl` build.
+* **Adding Polarity & Inversion (`symbolic-machine2` → `symbolic-machine3`):** Following the internal refinement in `symbolic-machine2`, `symbolic-machine3` introduces `hdgl_yin.hdgl` to represent dual/inverse state mechanics alongside the primary HDGL spec.
+* **Parallel Specification Sandbox (`co-emmerge - tock`):** Instead of using `build.sh` and assembly, this directory pairs `ring.py` with `COEMERGENT.hdgl` and `spec_verify.py` to verify higher-level co-emergent behavior.
