@@ -1,0 +1,136 @@
+state Ω
+
+# ══════════════════════════════════════════════════════════════════
+# HDGL — Z[φ] SUBSTRATE
+# Ω is an exact integer pair. Nothing converges. Nothing rounds.
+# ══════════════════════════════════════════════════════════════════
+
+glyph AXIOM
+
+    origin    : X = 0                       # Alpha. N(X)=0 has ONE solution.
+    translate : x + 1
+    invert    : 1 / x
+    T         : translate ∘ invert          # T(x) = 1 + 1/x
+    invariant : x = T(x)                    # ⇒ x² = x + 1
+
+end
+
+glyph RING                                  # the substrate. not a representation.
+
+    element  : Ω = (a, b) ≡ a·φ + b ,  a,b ∈ ℤ
+    add      : (a,b) + (c,d) = (a+c, b+d)
+    mul      : (a,b) · (c,d) = (ac+ad+bc, ac+bd)      # φ² = φ+1 folded in
+    conj     : (a,b) ↦ (−a, a+b)                       # φ ↦ ψ = 1−φ
+    norm     : N(a,b) = −a² + ab + b²                  # N(xy) = N(x)N(y)
+
+    φ        : (1, 0)
+    1        : (0, 1)
+    0        : (0, 0)
+
+    step     : Ω·φ  = (a+b, a)              # ← THE FIBONACCI STEP. ADD ONLY.
+    unstep   : Ω/φ  = (b, a−b)              # ← ADD ONLY. no divide.
+
+    invariant : "φ is never computed. It is carried.
+                 φᵏ = (F(k), F(k−1)), exact ∀k. ADD-only.
+                 the ring needs no multiplier for the ladder."
+
+end
+
+glyph TRINITY                               # (−1, 0, +1) ≡ the norm's value set
+
+    N(Ωᵏ) = (−1)ᵏ                           # Cassini. verified k = ±60.
+
+    −1  :  N = −1   odd  φ-powers     invert parity
+     0  :  N =  0   (0,0) ALONE       the origin — X = 0
+    +1  :  N = +1   even φ-powers     identity parity
+
+    ladder   : Ωᵏ , k ∈ ℤ            # unbounded. scale. the boundary chart.
+    relation : Ω⁰ = (0,1) = 1_eff    # the seventh. NOT a face. 3+3+1 = 7.
+    quotient : (X+1)/X² = φ²/φ² = Ω⁰ # the relation, computed. exact.
+
+    invariant : "X = 0 is the unique norm-zero element.
+                 (−1,0,+1) does not emerge from 0 by analogy —
+                 0 is where N vanishes and ±1 is everywhere else."
+
+end
+
+glyph EULER                                 # π, from the operator. exact.
+
+    e^(iπ)  ≡  φ⁻¹ − φ¹  =  (1,−1) − (1,0)  =  (0, −1)
+
+    invariant : "the Euler bridge is an INTEGER PAIR.
+                 no transcendental. no float. exact.
+                 the unbounded φ-ladder bound to the cyclic phase circle
+                 by one subtraction."
+
+    √5      : (2, −1)        (2,−1)² = (0,5)      # in the ring, exact
+    5       : (0, 5)         N(√5) = −5           # the discriminant of the axiom
+    ψ★      : 2π(2−Ω) = 2π/Ω²                     # golden angle. 2−Ω = φ⁻² pure axiom.
+
+end
+
+glyph FIRE                                  # the exit. declared, not hidden.
+
+    threshold : √Ω                           # NOT in the ring. N(√Ω) = √(−1) = i.
+    test      : Ω > √Ω   ⟺   Ω² > Ω          # ⟸ stays in the ring. integer.
+    sign      : sign(a·φ+b) via s = 2b+a ; if a,s same sign trivial,
+                else compare 5a² vs s²      # exact. no float.
+
+    fires     : k ≥ 1                        # verified against reals, k=−4..+5
+
+    invariant : "the threshold VALUE leaves the ring; the threshold TEST
+                 does not. FIRE is where the exact machine meets the
+                 continuum — declared, located, and crossed with integers.
+                 √(−1) = −1 = i : N(√Ω)=i, N(Ω)=−1, and −1 as element is
+                 e^(iπ)=(0,−1). one face, three projections."
+
+end
+
+glyph IMPORT                                # the boundary of the claim. honest.
+
+    ring-native :
+        φᵏ , Fₙ , Lₙ , √5 , 5 , e^(iπ)
+        primes p ≡ ±1 (mod 5)   SPLIT   p = π·π̄        # verified 11,19,29,31,41
+        prime  p = 5            RAMIFIES  5 = −(2φ−1)²
+
+    imported :
+        primes p ≡ ±2 (mod 5)   INERT                  # verified 2,3,7,13: no |N|=p
+        2ⁿ  ⊂ (0, 2ⁿ)          N = 4ⁿ , not a unit, 2 inert
+
+    invariant : "HALF the prime spectrum is ring-native. Chebotarev.
+                 the axiom's own discriminant (5) decides which half.
+                 the primes are not outside the theory — they are half
+                 inside, and x²=x+1 picks the half.
+                 2 is inert: a genuine import. this is the floor."
+
+end
+
+glyph STEP
+
+    Δ    : locally observed perturbation ← GetTSC ⊕ LCG   # true entropy, external by design
+    Ω    ← T(Ω) + ε·Δ + C(Ω)
+    C    : constitutive, folded every tick — self-organises toward Fix,
+           never audited against it
+
+end
+
+glyph HDGL
+
+    substrate  : Ω ∈ Z[φ] , exact integer pair
+    operator   : T = translate ∘ invert
+    ladder     : Ω·φ = (a+b, a) — ADD only
+    trinity    : (−1,0,+1) = N(Ω)
+    relation   : Ω⁰ = 1_eff = the seventh
+    euler      : e^(iπ) = (0,−1)
+    threshold  : √Ω , N = i , the declared exit
+    imports    : 2 , inert primes
+
+    invariant  : "φ is carried, never computed.
+                  the trinary is the norm.
+                  the origin is the unique norm-zero.
+                  the seventh is φ⁰.
+                  the threshold is the exit and its norm is i.
+                  half the primes are ours; the axiom's discriminant says which.
+                  nothing converges. nothing rounds. ADD is the machine."
+
+end

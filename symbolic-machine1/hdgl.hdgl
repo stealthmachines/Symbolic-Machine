@@ -1,0 +1,196 @@
+state Ω
+
+# ══════════════════════════════════════════════════════════════════════
+# HDGL — Z[φ] SUBSTRATE
+# Ω is an exact integer pair. φ is carried, never computed.
+# ══════════════════════════════════════════════════════════════════════
+
+glyph AXIOM
+
+    origin    : X = 0                    # Alpha. the unique norm-zero.
+    translate : P : x ↦ x + 1            # the +1 direction
+    identity  : E : x ↦ x                # the 0
+    gather    : G : x ↦ x − 1            # the −1 direction     P·G = E
+    invert    : J : x ↦ 1 / x            # the axis flip        J·J = E
+
+    T         : P ∘ J                    # T(x) = 1 + 1/x
+    S         : J ∘ G                    # S(x) = 1/(x−1)
+
+    invariant :
+        x = T(x)  ⇒  x² = x + 1
+        T ∘ S = S ∘ T = E                # verified on ℚ
+        S = T⁻¹
+        seed  : Ω₀ > 0                   # NOT X=0. 1/0 is the pole.
+                                         # collapsing origin and seed
+                                         # reintroduces the pole.
+end
+
+glyph RING                               # the substrate. not a representation.
+
+    element : Ω = (a,b) ≡ a·φ + b ,  a,b ∈ ℤ
+    add     : (a,b) + (c,d) = (a+c, b+d)
+    mul     : (a,b) · (c,d) = (ac+ad+bc, ac+bd)      # φ² = φ+1 folded in
+    conj    : (a,b) ↦ (−a, a+b)                       # φ ↦ ψ
+    norm    : N(a,b) = −a² + ab + b²                  # N(xy) = N(x)N(y)
+
+    φ : (1, 0)     ψ : (−1, 1)     1 : (0, 1)     0 : (0, 0)
+
+    step   : Ω·φ = (a+b, a)              # ← THE FIBONACCI STEP. ADD ONLY.
+    unstep : Ω/φ = (b, a−b)              # ← ADD ONLY. reversible.
+
+    invariant :
+        φᵏ = (F(k), F(k−1))              exact ∀k
+        ψ  = 1 − φ = −1/φ                derived, never iterated (repeller)
+        Z[φ] ⊃ ℤ                          2 = 1+1. nothing arithmetic is imported.
+        φ is carried, never computed.
+end
+
+glyph FLOW
+
+    forward : Ω ← T(Ω)
+    reverse : Ω ← S(Ω)
+
+    invariant :
+        every forward step has one exact reverse step.
+        no information is created. none is destroyed.
+        T attracts φ  (|T′(φ)| = 0.382)   S attracts ψ  (|S′(ψ)| = 0.382)
+        reversal exchanges the basins: the repeller becomes reachable.
+end
+
+glyph TRINITY                            # (−1, 0, +1) ≡ the norm's value set
+
+    N(Ωᵏ) = (−1)ᵏ                        # Cassini's identity
+
+    −1 : N = −1   odd  φ-powers    invert parity
+     0 : N =  0   (0,0) ALONE      the origin — X = 0
+    +1 : N = +1   even φ-powers    identity parity
+
+    relation : Ω⁰ = (0,1) = 1_eff        # the seventh. NOT a face. 3+3+1 = 7.
+    quotient : (X+1)/X² = φ²/φ² = Ω⁰     # the relation, computed exactly
+
+    invariant :
+        X = 0 is the unique norm-zero element.
+        the trinary does not emerge from 0 by analogy —
+        0 is where N vanishes and ±1 is everywhere else.
+end
+
+glyph LAYER                              # recursion has layers. det = N at each.
+
+    0 : (a,b)      state       Z[φ]
+    1 : T          operator    Möbius map  [[1,1],[1,0]]
+    2 : Tᵏ         orbit       [[F(k+1),F(k)],[F(k),F(k−1)]]
+    3 : GL(2,ℤ)    algebra     ⟨P, J⟩ ; T is one element
+    4 : det, tr    readout
+
+    invariant :
+        det(Tᵏ) = (−1)ᵏ = N(φᵏ)          # the determinant IS the norm
+        tr(Tᵏ)  = L(k)                    # the trace IS Lucas
+        Lₖ² − 5Fₖ² = 4(−1)ᵏ               # ONE degree of freedom.
+        three readouts. one fact. layers are resolution, not information.
+end
+
+glyph EULER                              # π, from the operator. exact.
+
+    e^(iπ) ≡ φ⁻¹ − φ¹ = (1,−1) − (1,0) = (0,−1)
+    √5     : (2,−1)      (2,−1)² = (0,5)
+    ψ★     : 2π(2−Ω) = 2π/Ω²             # golden angle; 2−Ω = φ⁻² pure axiom
+
+    invariant :
+        the Euler bridge is an INTEGER PAIR. no transcendental. no float.
+        the unbounded ladder bound to the cyclic circle by one subtraction.
+end
+
+glyph FIRE                               # the exit. declared, not hidden.
+
+    threshold : √Ω                        # ∉ Z[φ]. N(√Ω)² = N(Ω) = −1 ⇒ N(√Ω) = i
+    test      : Ω > √Ω  ⟺  Ω² > Ω         # ⟸ stays in the ring. integer.
+    sign      : s = 2b + a ; concordant ⇒ trivial ; else 5a² vs s²
+    fires     : k ≥ 1
+
+    invariant :
+        the threshold VALUE leaves the ring; the threshold TEST does not.
+        √(−1) = −1 = i :
+            N(√Ω) = i , N(Ω) = −1 , and −1 as element is e^(iπ) = (0,−1).
+            one face, three projections.
+        this is where the exact machine meets the continuum.
+end
+
+glyph FROBENIUS                          # the ring's own automorphism. READOUT.
+
+    branch : p mod 5                      # 5 = disc(x²−x−1). the axiom's own.
+        ±1 (mod 5)  SPLIT     φᵖ ≡ φ  (mod p)
+        ±2 (mod 5)  INERT     φᵖ ≡ ψ  (mod p)
+         0          RAMIFIED   p = 5 = −(2φ−1)²
+
+    invariant :
+        p mod 5 does not sort primes into ours and theirs.
+        it tells the Frobenius which way to act.
+        NECESSARY, NOT SUFFICIENT — 4181 = 37·113 passes.
+        entry-point, Lucas companion, and Frobenius are ONE test in three
+        notations: identical pseudoprimes.
+        a readout. never a gate.
+end
+
+glyph ORBIT
+
+    theorem :
+        prime     = primitive orbit       # Z/n a field ⇒ no CRT split
+        composite = decomposable orbit    # π(n) = lcm π(pᵢ)   verified
+
+    cost :
+        π(n) is factoring-equivalent.
+        π(323)=36 → d=9 → gcd(F(9),323) = 17.
+        the orbit knows its own decomposition.
+        reading it costs what factoring costs.
+        the rootless tree exists, is the primes, and is self-concealing.
+end
+
+glyph BOUNDARY                            # the honest floor. three lines.
+
+    Δ         : hardware entropy. external by design.
+    √Ω        : the declared exit to the continuum. N = i.
+    primality : decided by exact recurrence. no ring-native sufficient
+                test is known. this is a theorem-level gap, not an
+                engineering one.
+
+    invariant :
+        nothing arithmetic is imported. Z[φ] ⊃ ℤ.
+        these three are the whole of what the axiom does not reach.
+end
+
+glyph GATE                                # LL. complete for Mersennes. exact.
+
+    s₀   : 4
+    step : s ← s² − 2  (mod 2ᵖ − 1)
+    run  : p − 2 iterations. every one. no shortcut.
+    decide : M_p prime ⟺ s_{p−2} = 0
+
+    invariant :
+        s_k = ω^(2ᵏ) + ω^(−2ᵏ) , ω = 2+√3  — the trace of a unit power in Z[√3].
+        same shape as L_n = φⁿ + ψⁿ. different ring. the structure generalizes;
+        completeness does not come free.
+        the readouts diagnose. the recurrence decides.
+end
+
+glyph HDGL
+
+    substrate : Z[φ]                 exact integer pair
+    operators : P, E, G, J           T = P∘J , S = J∘G = T⁻¹
+    ladder    : Ω·φ = (a+b, a)       ADD only
+    trinity   : N(Ω)                 det = N at every layer
+    relation  : Ω⁰ = 1_eff           the seventh
+    euler     : (0,−1)               exact
+    threshold : √Ω                   N = i , the exit
+    readout   : Frobenius            necessary, never sufficient
+    gate      : LL                   exact recurrence decides
+    boundary  : Δ , √Ω , primality
+
+    invariant :
+        φ is carried, never computed.
+        the trinary is the norm.
+        the origin is the unique norm-zero.
+        the seventh is φ⁰.
+        the threshold is the exit and its norm is i.
+        readouts diagnose. recurrence decides.
+        nothing converges. nothing rounds. ADD is the machine.
+end

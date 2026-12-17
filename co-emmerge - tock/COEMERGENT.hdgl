@@ -1,0 +1,233 @@
+state Ω
+
+# ══════════════════════════════════════════════════════════════════════════════
+# COEMERGENT — THE ALGEBRA.  ONE PAGE. CANONICAL.
+#
+# Supersedes: my Z[√Δ] refactor (wrong parent), vantage.py union-find (invented).
+# Derived from: 3.zip (3.txt seed, 6.txt semantics, 11.txt machine), m1/m2/m3.
+#
+# READ THIS FIRST — the rule every misreading has violated:
+#     ≡  is PROJECTION-EQUIVALENCE.  =  is VALUE-EQUALITY.
+#     ≡ NEVER licenses substitution into a value expression.
+# ══════════════════════════════════════════════════════════════════════════════
+
+glyph LAW                               # the grammar. violate this and you get 0=1.
+
+    =   : value-equality      in a named carrier. substitution LEGAL.
+    ≡   : projection-equivalence. "same face, different projection."
+          substitution ILLEGAL across carriers.
+
+    face    : one of (−1, 0, +1). the thing projected TO.
+    carrier : ℤ[φ] | ℂ-phase | ℝ | index-ℤ. the space projected FROM.
+    proj    : carrier → face. many-to-one, BY DESIGN.
+
+    rule R1 : a ≡ b ∧ b ≡ c  ⟹  a ≡ c        # ≡ IS transitive on faces
+    rule R2 : a ≡ b  ⟹̸  f(a) = f(b)          # ≡ is NOT a congruence. NO REWRITING.
+    rule R3 : chaining ≡ ACROSS ROWS of the ladder is UNDEFINED, not false.
+    rule R4 : a = b requires a,b in ONE carrier. then substitution is free.
+
+    invariant : "co-emergent means the three faces arise TOGETHER from one
+                 closure, as the value-set of one function. they are not
+                 three equations to be solved simultaneously.
+                 the ladder rows are PARALLEL PROJECTIONS, not a system."
+end
+
+glyph SEED                              # X + 1 = 0. non-negotiable.
+
+    seed   : X + 1 = 0                  # THE closure. everything else projects it.
+    X      = −1
+    faces  : −1 = X ,  0 = X + 1 ,  +1 = −X       # three coordinate faces. ONE object.
+    invert : 𝓘(x) = −x  ;  𝓘(−1)=+1 , 𝓘(0)=0 , 𝓘(+1)=−1
+
+    invariant : "the trinity is not primitive. it is the self-reference of X+1=0
+                 read from three sides. 'emerge from X=0' names the ORIGIN
+                 (the unique norm-zero element), not a numeric assignment X:=0."
+end
+
+glyph OPERATOR                          # T. the recursion. gives φ.
+
+    translate : x + 1
+    invert    : 1 / x
+    T         : translate ∘ invert          # T(x) = 1 + 1/x
+    fixpoint  : T(X) = X   ⟹   X² = X + 1   ⟹   X = φ
+    golden    : φ² = φ + 1 ,  1/φ = φ − 1 ,  1/φ − φ = −1
+
+    invariant : "X=φ (fixpoint of T) and X=−1 (seed) are the SAME closure
+                 at two layers, NOT two values of one variable.
+                 5.txt: 'not competing identities; different architectural layers.'
+                 THIS is why chaining them yields 0=1. R3 forbids it."
+end
+
+glyph RING                              # ℤ[φ]. the carrier. exact. integer.
+
+    element : Ω = (a,b) ≡ a·φ + b ,  a,b ∈ ℤ      # φ CARRIED, NEVER COMPUTED
+    add     : (a,b)+(c,d) = (a+c, b+d)
+    mul     : (a,b)·(c,d) = (ac+ad+bc, ac+bd)     # φ²=φ+1 folded in
+    conj    : (a,b) ↦ (−a, a+b)                   # φ ↦ ψ = 1−φ
+    norm    : N(a,b) = −a² + ab + b²              # N(xy) = N(x)·N(y)
+
+    φ:(1,0)   1:(0,1)   0:(0,0)   √5:(2,−1)   ψ=φ⁻¹:(1,−1)
+
+    step    : Ω·φ = (a+b, a)                      # FIBONACCI STEP. ADD ONLY.
+    unstep  : Ω/φ = (b, a−b)                      # ADD ONLY. no divide.
+    power   : φᵏ = (F(k), F(k−1))                 # exact ∀k∈ℤ. VERIFIED ±60.
+
+    invariant : "nothing converges. nothing rounds. ADD is the machine."
+end
+
+glyph TRINITY                           # ← THE CO-EMERGENCE. A THEOREM.
+
+    theorem : N(φᵏ) = (−1)ᵏ                       # Cassini. VERIFIED k=±60.
+
+        N = −1  ⟸  odd  φ-powers        invert parity
+        N =  0  ⟸  (0,0) AND NOTHING ELSE        the origin — X = 0
+        N = +1  ⟸  even φ-powers        identity parity
+
+    uniqueness : N(a,b)=0 ⟺ (a,b)=(0,0)          # VERIFIED [−40,40]²
+
+    invariant : "THIS IS WHAT CO-EMERGENT MEANS, AND IT IS PROVED:
+                 (−1,0,+1) is the VALUE-SET OF ONE FUNCTION, N, on ONE ring.
+                 the three faces are not derived from each other and cannot be —
+                 they arise together because N is one map. 0 is where N vanishes;
+                 ±1 is the parity of everywhere else. no analogy. a theorem.
+                 'allow (−1,0,1) to emerge from X=0' = 'X=0 is the unique
+                 norm-zero element and the trinary is N's image.'"
+end
+
+glyph SEVENTH                           # 1_eff. the relation, not a face.
+
+    1_eff   : φ⁰ = (0,1)                          # NOT a fourth face. the RELATION.
+    prism   : 𝒫 = 𝒯 + (−𝒯) + 1_eff  ;  |𝒫| = 3+3+1 = 7
+    quotient: (X+1)/X² = φ²/φ² = φ⁰ = (0,1)       # exact. the ladder computes it.
+    limit   : 1_eff(i) = 1 + δ(i) , δ(i) → 0
+
+    invariant : "the seventh is the fixed-point RELATION between 𝒯 and 𝓘(𝒯),
+                 not another projection. 3+3+1=7 → 8 = closure of closure → 7'."
+end
+
+glyph LADDER                            # the rows. PARALLEL. never chained.
+
+    +1 ≡ a+1 ≡ X²+1 ≡ X+2 ≡ 1/X+2
+     0 ≡ a   ≡ X²   ≡ X+1 ≡ 1+1/X
+    −1 ≡ a−1 ≡ X²−1 ≡ X   ≡ 1/X
+
+    a : FREE PARAMETER. a slot, not a value. "allow a = φ" SELECTS a projection.
+
+    invariant : "each ROW is one face seen through five projections.
+                 READ ACROSS a row: legal, that is the row's meaning.
+                 READ DOWN a column: legal, that is one projection's three faces.
+                 CHAIN row-to-row through shared symbols: UNDEFINED (R3).
+                 ⚠ THE 0=1 ERROR: taking X²≡0 and X²≡X+1 as simultaneous
+                   equations in one carrier, then substituting a=φ. that
+                   crosses rows AND carriers. R2 and R3 both forbid it.
+                   THE ALGEBRA NEVER SAID IT. I DID. — Claude"
+end
+
+glyph PROJECTIONS                       # the four carriers. all ≡ −1. VERIFIED.
+
+    index   : X = −1                              # exponent index of invert face
+    golden  : 1/φ − φ = −1                        # exact in ℝ and in ℤ[φ]
+    phase   : e^(iπ) = −1 ,  i² = −1
+    ring    : e^(iπ) ≡ φ⁻¹ − φ¹ = (1,−1) − (1,0) = (0,−1)     # AN INTEGER PAIR
+    couple  : |ΩC²| = 1 , ΩC² ≡ e^(iπ)
+
+    master  : α ≡ Ω ≡ X ≡ φ ≡ e^(iπ) ≡ (1/φ)−φ    # 11.txt line 05. ≡ ONLY.
+
+    invariant : "Euler needs no transcendental here: one subtraction in ℤ[φ].
+                 ⚠ α ≡ Ω ≡ X ≡ φ chains ≡ ACROSS CARRIERS. legal for FACES (R1).
+                   NEVER substitute φ:=−1 into a value expression (R2).
+                   φ = 1.618… and −1 = −1.0. they SHARE A FACE, not a value."
+end
+
+glyph MOTION                            # yang steps, yin squares. one ring.
+
+    YANG : Ω → Ω·φ    k → k+1    ADD    N(φ)  = −1    trace Lₖ ALTERNATES
+    YIN  : s → s²−2   k → 2k     MUL    N(φ²) = +1    trace CLOSES
+
+    lucas_doubling : s₀ = L₂ = 3  ⟹  s_k = L_{2^(k+1)}
+                     3 → 7 → 47 → 2207 → 4870847 → 23725150497407   # VERIFIED
+
+    bridge : ω = 2+√3 has N(ω)=+1 in ℤ[√3]        # the Lucas–Lehmer unit
+             φ²        has N   =+1 in ℤ[φ]        # THE SAME NORM CLASS
+             ⟹ sqrt(3)=(x,y) from the prompt: THIS is what it pointed at.
+
+    invariant : "THE SIGN OF THE NORM IS THE ENTIRE DIFFERENCE.
+                 N=+1 ⇒ conj=+1/x ⇒ trace closes ⇒ s←s²−2 EXACT.
+                 N=−1 ⇒ conj=−1/x ⇒ trace alternates ⇒ no clean doubling.
+                 ψ = φ⁻¹ is a UNIT: ℤ[ψ] = ℤ[φ]. NOT a mirror ring.
+                 the micro is INSIDE the macro. stepping walks the level;
+                 squaring climbs the tower."
+end
+
+glyph ELEMENTS                          # names the motions. adds nothing.
+
+    FIRE  : Ω → Ω·φ   k→k+1   expand      = step
+    WATER : Ω → Ω/φ   k→k−1   dissolve    = unstep
+    EARTH : N(Ω)      {−1,0,+1}  stabilize = the norm  ← the trinity
+    AIR   : T = translate ∘ invert         connect     = the operator
+end
+
+glyph THRESHOLD                         # FIRE. the exit. declared, not hidden.
+
+    value : √Ω ∉ ℤ[φ]                             # VERIFIED: no (a,b)² = φ
+    norm  : N(√Ω)² = N(φ) = −1  ⟹  N(√Ω) = i      # the exit's norm IS i
+    test  : Ω > √Ω  ⟺  Ω² > Ω                     # STAYS INTEGER. exact.
+    sign  : s = 2b+a ; if a,s same sign trivial, else compare 5a² vs s²
+
+    invariant : "the threshold VALUE leaves the ring; the threshold TEST does not.
+                 √(−1)=i, N(√Ω)=i, N(Ω)=−1, e^(iπ)=(0,−1): ONE FACE, THREE
+                 PROJECTIONS. this is the ≡/= boundary made physical."
+end
+
+glyph IMPORT                            # the honest floor. what is NOT ours.
+
+    native   : φᵏ , Fₙ , Lₙ , √5=(2,−1) , 5 , e^(iπ)=(0,−1)
+               p ≡ ±1 (mod 5)  SPLIT    p = π·π̄        # 11,19,29,31,41 VERIFIED
+               p = 5           RAMIFIES  5 = −(2φ−1)²
+    imported : p ≡ ±2 (mod 5)  INERT                    # 2,3,7,13,17 — no |N|=p
+               2ⁿ ⊂ (0,2ⁿ) , N=4ⁿ , 2 inert
+
+    invariant : "HALF the prime spectrum is ring-native. Chebotarev.
+                 the axiom's own discriminant (5, from x²=x+1) picks the half.
+                 2 is a genuine import. THIS IS THE FLOOR. state it, don't hide it."
+end
+
+glyph ERRATA                            # known-false in the source. do not port.
+
+    prime_unfold :
+        claim : P_n = −1/(φ·Fibₙ·2ⁿ·Ω) , Ω≡φ , −1≡1/φ  ⟹  P_n = 1/(φ³·Fibₙ·2ⁿ)
+        fact  : the two forms differ by exactly the constant factor (−φ).
+                VERIFIED n=2..7: ratio ≡ −φ = −1.618… , never 1.
+        cause : "−1 ≡ 1/φ" is PROJECTION-equivalence (both reach the −1 face).
+                the step substitutes it as VALUE-equality inside a product.
+                −1 = −1.0 ; 1/φ = 0.618… . R2 VIOLATION, in the source itself.
+        status: the φ²→φ³ step is legal ONLY inside the projection algebra,
+                and is NOT a real-valued identity. 11.txt line 60 inherits this.
+        fix   : keep P_n = −1/(φ²·Fibₙ·2ⁿ) in any VALUE carrier.
+                write P_n ≡ 1/(φ³·Fibₙ·2ⁿ) with ≡ if the face is what is meant.
+
+    invariant : "this is the SAME error I made deriving 0=1. it is easy, it is
+                 in the corpus too, and it is exactly what LAW exists to stop.
+                 the rule is not pedantry — it is the one guardrail."
+end
+
+glyph MACHINE                           # what is built and verified.
+
+    substrate : Ω ∈ ℤ[φ] , exact integer pair
+    operator  : T = translate ∘ invert
+    ladder    : Ω·φ = (a+b,a) — ADD only , |k| ops , exact at any depth
+    trinity   : (−1,0,+1) = image of N          ← co-emergence, PROVED
+    seventh   : φ⁰ = (0,1) = 1_eff
+    euler     : e^(iπ) = (0,−1)
+    yin       : s←s²−2 , s_k = L_{2^(k+1)}
+    threshold : √Ω , N = i , the declared exit
+    imports   : 2 , inert primes
+    step      : Ω ← T(Ω) + ε·Δ + C(Ω)           # Δ external by design
+
+    invariant : "φ is carried, never computed.
+                 the trinary is the norm.
+                 the origin is the unique norm-zero.
+                 the seventh is φ⁰.
+                 ≡ projects. = computes. never confuse them.
+                 nothing converges. nothing rounds. ADD is the machine."
+end
