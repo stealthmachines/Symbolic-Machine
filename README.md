@@ -140,5 +140,5 @@ Where the initial single-register macro model (`Ω rq 1`) bootstrapped φ iterat
 | **Cycle 5:** Parity & Norm Clock | `NORM(a, b) = b² + ab − a²`, `CLOCK(n) = (−1)ⁿ` | Formalized as Cassini trinary norm (`-1, 0, +1`) and co-emergent tick synchronization in `COEMERGENT.hdgl` & `spec_verify.py` (`co-emmerge - tock`). |
 | **Cycle 6:** Harmonic & Ring Boundary | `ROT_I`, `NULL_GRID` | Bounded rigorously by **"The Honest Floor"** (split vs. inert primes `mod 5`) and the integer `FIRE` exit (`D² > φ`) in `fire.py` & `substrate.py`. |
 
-# For Add-Only (no XOR) Security Considerations, Which MAY be Faster, and is Certainly Considerate of Security...
+# For Add-Only (no XOR) Security Considerations, Which MAY be Faster, and is about as Considerate of Security as one Man and his Bot Can Become without Peers to Bicker Amongst Themselves...
 Consider https://github.com/stealthmachines/conscious , and consider it well!
