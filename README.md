@@ -110,9 +110,9 @@ bash verify_ring.sh
 
 ## Blueprint vs. Substrate Evolution
 
-This implementation evolves directly from the single-register macro blueprint published in [**HDGL Expressed as One Glyph** (Post #17, Nov 8, 2026)](https://zchg.org).
+This implementation evolves directly from the single-register macro blueprint published in [**HDGL Expressed as One Glyph** (Post #17, Nov 8, 2026)](https://zchg.org/t/hdgl-expressed-as-one-glyph/1039/17).
 
-| Dimension | [Forum Post #17 (Nov 8, 2026)](https://forum.zchg.org/t/hdgl-expressed-as-one-glyph/1039/17) | [`Symbolic-Machine` Repo](./README.md) | What Evolved |
+| Dimension | [Forum Post #17 (Nov 8, 2026)](https://zchg.org/t/hdgl-expressed-as-one-glyph/1039/17) | [`Symbolic-Machine` Repo](./README.md) | What Evolved |
 | :--- | :--- | :--- | :--- |
 | **Core State** | Single 8-byte register `Ω rq 1` (`org 0`) holding an implicit field that converges to `φ`. | Exact integer pair `(a, b) ≡ a·φ + b` in `ℤ[φ]` (2 integers). | Splits the single abstract register into two concrete integers so `φ` is **carried, never computed**. |
 | **Convergence vs. Exactness** | Starts with `AXIOM`: `Ω ← 1 + 1/Ω` (`STEP_T`), iteratively converging `Ω → φ` before operators crystallize. | **Zero convergence loop.** Eliminates Newton/fixed-point iteration (`124 ops` → `\|k\| ops`), starting directly at `(1, 0)` or `(0, 1)`. | Removes the floating-point/division bootstrap (`INV(x) = 1/x`) entirely; `φᵏ = (F(k), F(k−1))` is exact from step 0. |
@@ -122,13 +122,13 @@ This implementation evolves directly from the single-register macro blueprint pu
 
 ### The Core Evolution: From "Converging on `φ`" to "Living Inside `ℤ[φ]`"
 
-* **Closing the Bootstrap Loophole:** In [Post #17](https://forum.zchg.org/t/hdgl-expressed-as-one-glyph/1039/17), Cycle 1 still relies on `INV(x) = 1 / x` and `STEP_T` converging `Ω → φ`, which in physical hardware still requires division or floating-point approximation. `Symbolic-Machine` solves this by recognizing that `SCALE_PHI` from Cycle 4 (`(a, b) → (a + b, a)`) doesn't need to wait for `Ω` to converge—it **is** the entire engine.
+* **Closing the Bootstrap Loophole:** In [Post #17](https://zchg.org/t/hdgl-expressed-as-one-glyph/1039/17), Cycle 1 still relies on `INV(x) = 1 / x` and `STEP_T` converging `Ω → φ`, which in physical hardware still requires division or floating-point approximation. `Symbolic-Machine` solves this by recognizing that `SCALE_PHI` from Cycle 4 (`(a, b) → (a + b, a)`) doesn't need to wait for `Ω` to converge—it **is** the entire engine.
 * **Turning Macros into Multi-Track Artifacts:** The six cycles sketched inside the single-file pseudo-assembly of Post #17 are modularized in the repo across [`phi_ring.asm`](./symbolic-machine/phi_ring.asm) (the 348-byte Cycle 4/5 kernel), [`fire.py`](./symbolic-machine/fire.py) (the `√φ` ring-exit boundary), [`hdgl_yin.hdgl`](./symbolic-machine3/hdgl_yin.hdgl) (Cycle 2/3 dual inversion), and [`co-emmerge - tock`](./co-emmerge%20-%20tock) (Cycle 5 parity clock & co-emergent state sync).
 
 
 ## Genesis & Theoretical Lineage
 
-This substrate is the exact integer realization of the 6-cycle operator emergence blueprint originally published in [**HDGL Expressed as One Glyph** (Post #17)](https://zchg.org).
+This substrate is the exact integer realization of the 6-cycle operator emergence blueprint originally published in [**HDGL Expressed as One Glyph** (Post #17)](https://zchg.org/t/hdgl-expressed-as-one-glyph/1039/17).
 
 Where the initial single-register macro model (`Ω rq 1`) bootstrapped φ iteratively via division (`STEP_T(x) = 1 + 1/x`), `Symbolic-Machine` closes the bootstrap loophole by lifting Cycle 4's ring shift directly to step zero—carrying `(a, b) ≡ a·φ + b` as exact integers so division, convergence loops, and floating-point drift never enter the hardware.
 
